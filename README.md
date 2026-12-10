@@ -1,3 +1,5 @@
+> **Student project: PhishGuard (level D).** Setup, usage, tests and evaluation are in [PHISHGUARD.md](PHISHGUARD.md). Weekly reports and the final report are in `reports/`.
+
 # AI Agents — Final Project
 
 **CSS 4007 — Artificial Intelligence · Individual project · Your choice of topic**
