@@ -73,6 +73,7 @@ Not applicable — D level. The application is a single prompt-to-validated-outp
 ## Model Selection
 
 - **Model:** `gpt-5.6-luna` through an OpenAI-compatible chat completions API. The model name is a configuration value, so it can be swapped for another provider or a local model (for example via Ollama) without code changes.
+- Update (Week 11): the OpenAI API credits ran out, so the application now uses OpenRouter through the same OpenAI-compatible interface (`OPENAI_BASE_URL` and `MODEL_NAME` in the environment file); no code change was needed. The model setting is `openrouter/free`.
 - **Approach:** API call with a low temperature (about 0.2) for consistent classification, a request for JSON-only output, and a 30-second timeout with up to 2 retries.
 - **Secrets:** the API key is read from an environment variable. `.env` is listed in `.gitignore`, and a `.env.example` is provided.
 - **Language:** Python.
