@@ -80,3 +80,12 @@ def test_main_writes_report_with_held_out_section(tmp_path):
     assert "held-out" in text
     assert "Confusion matrix" in text
     assert "Failure analysis" in text
+
+
+def test_main_can_write_the_report_to_a_custom_path(tmp_path):
+    custom = tmp_path / "custom.md"
+    default = tmp_path / "default.md"
+    main(["--delay", "0", "--output", str(custom)], analyze=lambda email: fake_result(),
+         sleep=lambda s: None, output=default)
+    assert custom.exists()
+    assert not default.exists()      # the default report was not touched

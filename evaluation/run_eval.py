@@ -117,7 +117,9 @@ def main(argv=None, analyze=analyze_email, sleep=time.sleep, output: Path = OUTP
     parser = argparse.ArgumentParser(description="Evaluate PhishGuard on the evaluation set")
     parser.add_argument("--repeats", type=int, default=1, help="runs per case (default 1)")
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between repeated runs")
+    parser.add_argument("--output", help="report path (default: reports/evaluation-results.md)")
     args = parser.parse_args(argv)
+    target = Path(args.output) if args.output else output
 
     rows = []
     for case in load_cases():
@@ -126,11 +128,11 @@ def main(argv=None, analyze=analyze_email, sleep=time.sleep, output: Path = OUTP
                      "predicted": majority_verdict(runs), "runs": runs})
         print(f"{case['id']}: expected {case['expected']}, predicted {rows[-1]['predicted']}")
 
-    output.write_text(render_report(rows, args.repeats), encoding="utf-8")
+    target.write_text(render_report(rows, args.repeats), encoding="utf-8")
     held = score_rows([r for r in rows if not r["tuned"]])
     print(f"Held-out: exact {held['exact']}/{held['n']}, risky-vs-safe {held['risky_safe']}/{held['n']}, "
           f"errors {held['errors']}")
-    print(f"Wrote {output}")
+    print(f"Wrote {target}")
 
 
 if __name__ == "__main__":
