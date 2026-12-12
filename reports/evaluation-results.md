@@ -43,4 +43,25 @@ Runs per case: 1. The predicted verdict is the majority verdict over the runs.
 
 ## Failure analysis
 
-REPLACE_WITH_YOUR_ANALYSIS (which held-out cases failed, why, and what you would change).
+Evaluated prompt version: commit `f0ded24` (before the prompt-injection label change). Model setting: `openrouter/free`. One run per case.
+
+**Summary.** On the 17 held-out cases the verdict matched the expected label in 14 (82%), with no API or format errors. By class: phishing 7/7, legitimate 4/6, suspicious 3/4. The 3 tuned cases were all correct, but they were seen while writing the prompt, so they are not evidence of accuracy.
+
+**Failures**
+- `l5` (thesis consultation invitation, no link) and `l6` (exam schedule notice with a link to the sender's own university domain): expected legitimate, predicted suspicious.
+- `s3` (newsletter from an unfamiliar domain with one tracking link): expected suspicious, predicted legitimate.
+
+**Interpretation**
+- All 7 clear phishing emails were detected, so the most dangerous error (missing an obvious phishing email) did not occur in this run.
+- `l5` and `l6` are false alarms on routine emails. I did not inspect the model's explanations for these two cases, so the cause is not confirmed. For `l6` the link points to the sender's own domain, which the labelling policy treats as normal.
+- `s3` was under-flagged. This is a borderline type and the label is debatable, so part of the disagreement may come from the label and not only from the model.
+- The legitimate/suspicious boundary is the weakest area, consistent with Week 13, where the borderline sample needed extra prompt rules.
+
+**Limitations**
+- Only 17 held-out cases and one run per case: one case moves the result by about 6 points, and verdicts or scores can change between runs. This is a baseline, not a precise accuracy measurement.
+- The labels were set before running the model and were not changed afterwards; borderline labels are subjective.
+- The emails are synthetic and short, and the hosted model may change over time.
+
+**Possible improvements (not applied to these held-out cases)**
+- Add new held-out cases before changing the prompt again.
+- Run with `--repeats 3` to measure how stable the verdicts are (done in Week 15, see `reports/evaluation-repeats.md`).

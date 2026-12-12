@@ -55,4 +55,30 @@ Stability: 23/30 cases gave the same verdict in every run.
 
 ## Failure analysis
 
-REPLACE_WITH_YOUR_ANALYSIS (which held-out cases failed, why, and what you would change).
+Prompt version: commit `a364c66` (includes the prompt-injection label rule). Model: `openrouter/free`, OpenRouter's router that picks one of the available free models for each call, so the underlying model may differ between calls. Three runs per case; the predicted verdict is the majority verdict.
+
+**Summary.** On the 27 held-out cases the verdict matched the expected label in 23 (85%) and matched on risky versus safe in 24 (89%), with no API or format errors. By class: phishing 10/10, legitimate 8/10, suspicious 5/7. Counting every single run instead of the majority, 69 of 81 runs (85%) matched the expected verdict. Verdicts were identical in all three runs for 23 of 30 cases.
+
+**Failures (held-out)**
+- `l4` (order confirmation with a link to the shop's own domain) and `l7` (code-host notification with a link to its own domain): expected legitimate, predicted suspicious.
+- `s2` (prize voucher with an expiry): expected suspicious, predicted phishing. The email has a too-good-to-be-true offer and time pressure, so the label itself is debatable.
+- `s3` (newsletter from an unfamiliar domain with one tracking link): expected suspicious, predicted legitimate.
+- Tuned case `l1` (a plain meeting reminder without links) was predicted suspicious by majority (scores 40, 35 and 5), although it was correct before.
+
+**Interpretation**
+- All 10 phishing emails were detected in every run, with scores between 80 and 98. No clear phishing email was missed, so the most dangerous error did not occur.
+- Instability is concentrated at the boundary: the seven cases whose verdict changed between runs (`l1`, `l2`, `l5`, `l6`, `l7`, `s2`, `s3`) all lie between legitimate and suspicious, or between suspicious and phishing (`s2`). No phishing email changed its verdict. Scores of routine emails such as `l6` varied between 5 and 55.
+- Most errors are over-flagging of routine emails (`l4`, `l7`, `l1`). For a security tool this is the safer direction, but it causes alert fatigue. The only under-flagging is `s3`, a weak borderline case.
+- The 10 emails added in Week 15 were all correct (10/10), including legitimate emails with links to the sender's own domain (`l8`, `l9`, `l11`).
+- Compared with the Week 14 baseline, the failures moved: `l5` and `l6` are now correct, while `l4`, `l7` and `s2` are now wrong. On the original 17 held-out cases the result is 13/17 versus 14/17 before. The two evaluations use different prompt versions (`f0ded24` and `a364c66`) and different protocols (one run versus the majority of three), so they are not directly comparable.
+- The model setting is a router that can pick a different free model for each call, so part of the variation may come from the model changing between calls and not only from randomness inside one model. I did not log which model answered each call, so the two effects cannot be separated in this run.
+
+**Limitations**
+- Only 27 held-out cases: one case is about 4 points. Results are indicative, not a precise accuracy.
+- Synthetic emails written with AI assistance; the labels of the borderline group are subjective and were not changed after seeing the results.
+- Hosted free models can change and give different answers between runs, so the exact numbers may not reproduce.
+
+**Possible improvements (not applied, to keep the held-out cases clean)**
+- Pin one specific model and repeat the evaluation, to separate model variation from prompt effects.
+- Add more legitimate emails with links to the sender's own domain and more borderline newsletters before changing the prompt again.
+- Report precision and recall per class when the set is larger.
