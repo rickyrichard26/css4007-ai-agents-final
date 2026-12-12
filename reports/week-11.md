@@ -12,17 +12,17 @@
 
 ## Important Commits
 
-- Commit hash: HASH_DARI_GIT_LOG
-- Description: Add LLM client, initial prompt and first working request (committed 16 Nov; the code was written and tested locally on 15 Nov)
-- Link: https://github.com/rickyrichard26/css4007-ai-agents-final/commit/HASH_DARI_GIT_LOG
+- Commit hash: 3f33a2b
+- Description: Add LLM client, initial prompt and first working request. Committed on 2026-11-16 00:03 +07:00, which is 15 Nov 2026 in UTC and in Asia/Oral time; the code was written and tested locally on 15 Nov.
+- Link: https://github.com/rickyrichard26/css4007-ai-agents-final/commit/3f33a2b
 
 - Commit hash: f268065
-- Description: Week 11 report
+- Description: First version of this Week 11 report (15 Nov 2026, UTC). The report was revised later in commits eb97ca6 and dcaf2c8.
 - Link: https://github.com/rickyrichard26/css4007-ai-agents-final/commit/f268065
 
 ## Current Functionality
 
-The application sends an email (sender, subject, body) to an LLM through an OpenAI-compatible API and prints the model's structured assessment. The model is `<MODEL_ID>` on OpenRouter. At this stage the raw reply is printed; full validation of the output is planned for Week 12.
+The application sends an email (sender, subject, body) to an LLM through an OpenAI-compatible API and prints the model's structured assessment. The model is `openrouter/free` on OpenRouter. At this stage the raw reply is printed; full validation of the output is planned for Week 12.
 
 Results on four sample emails with the real model:
 
