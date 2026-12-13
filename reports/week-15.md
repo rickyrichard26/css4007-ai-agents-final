@@ -60,8 +60,8 @@ With the real model, the held-out result is 23/27 exact and 24/27 risky-versus-s
 - Reported the instability honestly, kept the prompt unchanged so that the held-out cases stay clean, and listed pinning one model and logging it per call as a possible improvement.
 - Compared the two evaluations only with a note about the different protocols.
 - Used the failing tests and the file sizes to find the outdated script, updated it and re-ran the tests (166 passed).
-- Restored the baseline report with git restore and replaced only the placeholder line, then checked the diff again.
-- Searched all reports for placeholders before submission and fixed them, and committed the analysis and the AI usage statement.
+- Restored the baseline report with git restore and replaced only the marked line, then checked the diff again.
+- Searched all reports for leftover marker text before submission and fixed it, and committed the analysis and the AI usage statement.
 
 ## What I Learned
 
